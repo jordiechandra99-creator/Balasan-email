@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balas dengan Tenang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eee7d8; --card:#fffdf8; --ink:#20232b; --ink-soft:#5b5f6b;
+  --accent:#1f4e46; --accent-soft:#d8e6e2; --line:#d9d0bc; --danger:#9a3b2d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15171c; --card:#1d2026; --ink:#ece8dc; --ink-soft:#9a9fae;
+    --accent:#6fbfae; --accent-soft:#233631; --line:#2b2e36; --danger:#e08a78;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Inter',-apple-system,sans-serif;
+}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 40px;}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:28px;line-height:1.15;margin:4px 0 6px;letter-spacing:-.01em;}
+.sub{font-size:14px;color:var(--ink-soft);margin-bottom:16px;max-width:38ch;}
+.desk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;}
+.field-label{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;}
+.warn{font-size:12px;color:var(--danger);background:transparent;border:1px solid var(--danger);border-radius:8px;padding:8px 10px;margin-top:8px;}
+input[type=password],input[type=text]{
+  width:100%;border-radius:8px;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);padding:9px;font-size:13.5px;font-family:inherit;
+}
+textarea{
+  width:100%;min-height:120px;border-radius:8px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);padding:11px;font-size:14.5px;font-family:inherit;resize:vertical;
+}
+textarea:focus,button:focus-visible,.dropzone:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.or{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--ink-soft);font-size:12px;}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line);}
+.dropzone{border:1.5px dashed var(--line);border-radius:8px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:var(--paper);font-size:13.5px;color:var(--ink-soft);}
+.dropzone.drag{border-color:var(--accent);background:var(--accent-soft);}
+.dropzone svg{flex-shrink:0;opacity:.7;}
+#thumbRow{margin-top:8px;display:none;align-items:center;gap:10px;}
+#thumb{width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line);}
+.linklike{background:none;border:none;color:var(--accent);font-size:13px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;}
+.tones{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.chip{font-size:12.5px;background:var(--paper);color:var(--ink-soft);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;}
+.chip.active{background:var(--accent);color:var(--card);border-color:var(--accent);}
+.autorow{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+.autorow .label{font-size:13px;color:var(--ink-soft);}
+.switch{position:relative;width:38px;height:22px;flex-shrink:0;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;inset:0;background:var(--line);border-radius:999px;cursor:pointer;transition:.15s;}
+.slider::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:var(--card);border-radius:50%;transition:.15s;}
+.switch input:checked + .slider{background:var(--accent);}
+.switch input:checked + .slider::before{transform:translateX(16px);}
+.statusline{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft);margin-top:12px;min-height:16px;}
+.pen{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.err{color:var(--danger);font-size:13px;margin-top:8px;}
+.tear{height:14px;margin:4px 0 16px;background-image:radial-gradient(circle,var(--paper) 3px,transparent 3.5px);background-size:14px 14px;background-position:center;border-top:1px dashed var(--line);}
+.result{display:none;}
+.result textarea{min-height:140px;font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:1.5;}
+.actions{display:flex;gap:8px;margin-top:10px;}
+button.primary{background:var(--accent);color:var(--card);border:none;border-radius:8px;padding:9px 14px;font-size:13.5px;cursor:pointer;}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 14px;font-size:13.5px;cursor:pointer;}
+button:disabled{opacity:.5;cursor:default;}
+details summary{cursor:pointer;font-size:13px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Balas dengan tenang</h1>
+  <div class="sub">Tempel email masuk, draf balasannya ditulis untukmu.</div>
+
+  <div class="desk">
+    <details id="keyDetails">
+      <summary>Pengaturan API key Anthropic</summary>
+      <div style="margin-top:10px;">
+        <div class="field-label">API key (sk-ant-...)</div>
+        <input type="password" id="apiKey" placeholder="sk-ant-...">
+        <div class="warn">Key ini dipakai langsung dari browser dan disimpan di localStorage perangkat ini saja. Jangan pasang halaman ini di situs publik yang ramai — siapa pun yang membuka DevTools browser mereka sendiri bisa melihat key yang mereka masukkan sendiri, tapi kalau kamu hard-code key-mu ke dalam file ini lalu upload ke hosting publik, semua pengunjung bisa mencurinya.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="desk">
+    <div class="field-label">Isi email</div>
+    <textarea id="emailText" placeholder="Tempel teks email di sini…"></textarea>
+
+    <div class="or">atau</div>
+
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Unggah screenshot email">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M8 8l4-4 4 4M12 4v12"/></svg>
+      <span>Unggah screenshot email</span>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none">
+    <div id="thumbRow"><img id="thumb"><button class="linklike" id="removeImg">Hapus gambar</button></div>
+
+    <div class="tones" id="tones">
+      <button class="chip active" data-tone="profesional">Profesional</button>
+      <button class="chip" data-tone="santai">Santai</button>
+      <button class="chip" data-tone="singkat">Singkat</button>
+      <button class="chip" data-tone="menolak halus">Menolak halus</button>
+    </div>
+
+    <div class="autorow">
+      <span class="label">Buat saran otomatis</span>
+      <label class="switch"><input type="checkbox" id="autoToggle" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="statusline" id="statusline"></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="tear"></div>
+
+  <div class="desk result" id="result">
+    <div class="field-label">Draf balasan</div>
+    <textarea id="output"></textarea>
+    <div class="actions">
+      <button class="primary" id="copyBtn">Salin</button>
+      <button class="ghost" id="again">Tulis ulang</button>
+    </div>
+  </div>
+</div>
+<script>
+const apiKeyInput = document.getElementById('apiKey');
+apiKeyInput.value = localStorage.getItem('ant_api_key') || '';
+apiKeyInput.addEventListener('change', () => localStorage.setItem('ant_api_key', apiKeyInput.value.trim()));
+
+let tone = 'profesional';
+let imageBlob = null;
+let autoOn = true;
+let debounceTimer = null;
+let lastRunKey = '';
+
+const emailText = document.getElementById('emailText');
+const statusline = document.getElementById('statusline');
+const err = document.getElementById('err');
+
+document.getElementById('tones').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  b.classList.add('active'); tone = b.dataset.tone;
+  maybeAutoRun();
+});
+document.getElementById('autoToggle').addEventListener('change', e => { autoOn = e.target.checked; });
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') fileInput.click(); });
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault(); dropzone.classList.remove('drag');
+  if (e.dataTransfer.files[0]) setImage(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', () => { if (fileInput.files[0]) setImage(fileInput.files[0]); });
+document.getElementById('removeImg').addEventListener('click', () => {
+  imageBlob = null; document.getElementById('thumbRow').style.display = 'none'; fileInput.value = '';
+});
+
+function setImage(file){
+  imageBlob = file;
+  document.getElementById('thumb').src = URL.createObjectURL(file);
+  document.getElementById('thumbRow').style.display = 'flex';
+  maybeAutoRun();
+}
+
+emailText.addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  if (emailText.value.trim().length < 15) return;
+  debounceTimer = setTimeout(() => maybeAutoRun(), 900);
+});
+
+function maybeAutoRun(){
+  if (!autoOn) return;
+  const text = emailText.value.trim();
+  if (!text && !imageBlob) return;
+  const key = tone + '|' + text + '|' + (imageBlob ? imageBlob.size + imageBlob.name : '');
+  if (key === lastRunKey) return;
+  generate();
+}
+
+function blobToBase64(blob){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+
+async function generate(){
+  err.textContent = '';
+  const key = apiKeyInput.value.trim();
+  const text = emailText.value.trim();
+  if (!key){ err.textContent = 'Masukkan API key Anthropic dulu di "Pengaturan API key" di atas.'; return; }
+  if (!text && !imageBlob){ err.textContent = 'Tempel teks email atau unggah screenshot dulu.'; return; }
+  lastRunKey = tone + '|' + text + '|' + (imageBlob ? imageBlob.size + imageBlob.name : '');
+
+  statusline.innerHTML = '<span class="pen"></span> Menulis saran…';
+
+  const content = [];
+  if (imageBlob){
+    const b64 = await blobToBase64(imageBlob);
+    content.push({ type: 'image', source: { type: 'base64', media_type: imageBlob.type || 'image/png', data: b64 } });
+  }
+  const instruction = (text ? 'Isi email (teks):\n' + text + '\n\n' : (imageBlob ? 'Lihat screenshot email yang dilampirkan.\n\n' : '')) +
+    'Tulis draf balasan email dalam Bahasa Indonesia dengan gaya "' + tone + '". Balas langsung ke pokok email ini. Hanya tulis isi balasannya saja, tanpa basa-basi penjelasan, tanpa subjek email.';
+  content.push({ type: 'text', text: instruction });
+
+  try{
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-5',
+        max_tokens: 600,
+        messages: [{ role: 'user', content }]
+      })
+    });
+    const data = await resp.json();
+    if (!resp.ok){
+      err.textContent = 'Gagal (' + (data.error && data.error.type || resp.status) + '): ' + (data.error && data.error.message || 'cek API key kamu.');
+      statusline.textContent = '';
+      return;
+    }
+    const textOut = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    document.getElementById('output').value = textOut || '(tidak ada hasil)';
+    document.getElementById('result').style.display = 'block';
+    statusline.textContent = 'Draf siap.';
+  }catch(e){
+    err.textContent = 'Gagal menghubungi API. Cek koneksi internet atau API key.';
+    statusline.textContent = '';
+  }
+}
+
+document.getElementById('again').addEventListener('click', () => { lastRunKey=''; generate(); });
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  try{
+    await navigator.clipboard.writeText(document.getElementById('output').value);
+    const b = document.getElementById('copyBtn'); const old = b.textContent;
+    b.textContent = 'Tersalin'; setTimeout(()=>b.textContent = old, 1400);
+  }catch(e){}
+});
+</script>
+</body>
+</html>
